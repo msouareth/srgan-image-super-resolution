@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Image Super-Resolution{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .nav-link {
+            color: #a0aec0;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #4299e1;
+        }
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+        body {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="bg-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="/" class="text-white font-bold text-xl">SRGAN</a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="/" class="nav-link inline-flex items-center px-1 pt-1 {% if request.path == '/' %}active{% endif %}">
+                            Home
+                        </a>
+                        <a href="/enhance" class="nav-link inline-flex items-center px-1 pt-1 {% if request.path == '/enhance' %}active{% endif %}">
+                            Enhance
+                        </a>
+                        <a href="/about" class="nav-link inline-flex items-center px-1 pt-1 {% if request.path == '/about' %}active{% endif %}">
+                            About
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html> 
